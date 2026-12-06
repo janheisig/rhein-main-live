@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Public Transport Live</title>
+<meta name="description" content="Live-Karte von Bahnen, Trams und Bussen mit Verspätungen, mit Liniennetz für das Rhein-Main-Gebiet.">
+<meta name="theme-color" content="#10151b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PT Live">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-CikImUdv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXMdNXBN.css">
+</head>
+<body>
+<div id="map"></div>
+
+<section id="hud" class="card" aria-label="Steuerung">
+  <button class="x" id="toggle" aria-label="Panel ein-/ausklappen">☰</button>
+  <div class="head"><h1>Public Transport Live</h1><span id="clock">--:--:--</span></div>
+  <div class="status"><span class="pulse" id="dot"></span><span id="st">Lade Echtzeitdaten …</span></div>
+  <div class="body">
+    <div class="lbl">Verkehrsmittel</div>
+    <div class="chips" id="modes"></div>
+    <div class="lbl">Ebenen</div>
+    <div class="chips">
+      <button class="chip" id="lyNet" aria-pressed="true">Liniennetz</button>
+      <button class="chip" id="lyStations" aria-pressed="true">Stationen</button>
+      <button class="chip" id="lyLabels" aria-pressed="true">Namen</button>
+    </div>
+    <div class="dynnote"><span id="dynCount">Außerhalb von Rhein-Main zeichnet sich das Netz beim Zuschauen selbst.</span> <button class="linkbtn" id="dynReset">Zurücksetzen</button></div>
+    <div class="lbl">Einfärbung</div>
+    <div class="seg" id="colorMode">
+      <button id="cmLine" aria-pressed="true">Linienfarbe</button>
+      <button id="cmDelay" aria-pressed="false">Verspätung</button>
+    </div>
+    <div class="lbl">Linien filtern</div>
+    <input id="q" placeholder="z. B. U4, S8, 11" autocomplete="off">
+    <div class="lbl">Jetzt unterwegs</div>
+    <div class="stats">
+      <div class="stat"><b id="sN">–</b><span>Fahrzeuge</span></div>
+      <div class="stat"><b id="sP">–</b><span>pünktlich &lt;3′</span></div>
+      <div class="stat"><b id="sA">–</b><span>Ø Verspätung</span></div>
+    </div>
+    <div class="bar" id="bar"></div>
+    <div class="legend">
+      <span><i style="background:var(--ok)"></i>&lt; 1 min</span>
+      <span><i style="background:var(--warn)"></i>1–3</span>
+      <span><i style="background:var(--late)"></i>3–6</span>
+      <span><i style="background:var(--bad)"></i>&gt; 6 min</span>
+    </div>
+    <div class="lbl">Größte Verspätungen</div>
+    <ul id="worst"></ul>
+  </div>
+</section>
+
+<section id="info" class="card" hidden aria-live="polite"></section>
+<button id="locate" aria-pressed="false" aria-label="Mein Standort" title="Mein Standort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+
+</body>
+</html>
