@@ -25,7 +25,7 @@ export function addLayers(map: MLMap, staticNet: FeatureCollection, stations: Fe
   map.addSource("me", {type: "geojson", data: EMPTY});
 
   map.addLayer({id: "route", type: "line", source: "route", layout: {"line-cap": "round", "line-join": "round"},
-    paint: {"line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4, 15, 9], "line-opacity": 0.45}}, before);
+    paint: {"line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 10, 4, 15, 9], "line-opacity": ["match", ["get", "part"], "past", 0.18, 0.5]}}, before);
   for (const id of ["net", "dyn"]) {
     map.addLayer({id: id + "-lines", type: "line", source: id, layout: {"line-cap": "butt", "line-join": "round"},
       paint: {"line-color": ["get", "c"], "line-width": widthExpr(1), "line-offset": widthExpr(["get", "k"]), "line-opacity": opacityExpr}}, before);

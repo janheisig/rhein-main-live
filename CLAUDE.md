@@ -9,7 +9,8 @@ Live-Karte von S-/U-Bahn, Tram, Regio und Bus. Antworten und UI-Texte auf Deutsc
 - `src/network.ts` – fest eingebautes Rhein-Main-Netz (`public/network.json`) + selbstmalendes Netz
 - `src/mapLayers.ts` – MapLibre-Ebenen (Netz mit Parallel-Versatz, Stationen, Route, Standort)
 - `src/vehicles.ts` – Fahrzeuge als deck.gl-Ebenen (Text-Plaketten, Richtungspfeile, Verspätungs-Badges)
-- `src/main.ts` – Panel, Infofenster, Datenabruf, Start
+- `src/hash.ts` – teilbare Adresse `#zoom/lat/lng[/bearing/pitch]&t=<tripId>&f=1` (f = Mitfahren)
+- `src/main.ts` – Panel, Infofenster, Mitfahren, Teilen, Datenabruf, Start
 - `tools/update_network.py` – erzeugt `network.json` aus dem Fahrplan neu
 
 ## Regeln

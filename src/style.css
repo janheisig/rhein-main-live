@@ -78,10 +78,16 @@
   #stops li.next .dot{background:var(--accent);border-color:var(--accent)}
   #stops .tm{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
   #stops .tm s{color:#5f6d7c;margin-right:5px}
+  .actions{flex:0 0 auto;display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .actions .chip{color:var(--ink)}
+  #iFollow[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+  #toast{position:absolute;z-index:1200;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--panel-solid);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:13px;box-shadow:0 8px 28px #0007}
   .note{padding:10px 14px;color:var(--muted);font-size:12px}
 
   #locate{position:absolute;z-index:900;right:10px;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:36px;height:36px;
           border-radius:6px;border:1px solid var(--line);background:var(--panel-solid);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  #shareView{position:absolute;z-index:900;right:10px;bottom:calc(196px + env(safe-area-inset-bottom,0px));width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel-solid);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+  #shareView svg{width:17px;height:17px}
   #locate[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
   #locate svg{width:18px;height:18px}
   .maplibregl-ctrl-bottom-right{margin-bottom:env(safe-area-inset-bottom,0px)}
@@ -100,6 +106,7 @@
     #info{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:48%}
     .x{font-size:26px;padding:4px 8px}
     #locate{width:46px;height:46px;bottom:calc(178px + env(safe-area-inset-bottom,0px))}
+    #shareView{width:46px;height:46px;bottom:calc(234px + env(safe-area-inset-bottom,0px))}
     .maplibregl-ctrl-group button{width:44px;height:44px}
   }
   @media (prefers-reduced-motion:reduce){.pulse{animation:none}}

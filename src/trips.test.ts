@@ -62,3 +62,17 @@ describe("polyline", () => {
     expect(decodePolyline(encodePolyline(pts))).toEqual(pts);
   });
 });
+
+import {formatHash, parseHash} from "./hash";
+describe("hash", () => {
+  it("round-trips view and trip", () => {
+    const v = {zoom: 14.25, lat: 50.11, lng: 8.68, bearing: -30, pitch: 45, trip: "20261206_19:20_x#y&z", follow: true};
+    const p = parseHash(formatHash(v))!;
+    expect(p).toMatchObject({zoom: 14.25, lat: 50.11, lng: 8.68, bearing: -30, pitch: 45, trip: v.trip, follow: true});
+  });
+  it("ignores garbage", () => {
+    expect(parseHash("#foo")).toBeNull();
+    expect(parseHash("")).toBeNull();
+    expect(parseHash("#12/999/8")).toBeNull();
+  });
+});
